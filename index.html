@@ -4244,5 +4244,58 @@
       render();
     });
   </script>
+
+  <!-- O'QUVCHILAR UCHUN KIRISH KODI (ZARARSIZ QO'SHIMCHA) -->
+  <div id="kirish-qulfi" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#F3F5F8; z-index:999999; flex-direction:column; align-items:center; justify-content:center; font-family:'Inter', sans-serif; padding:20px; box-sizing:border-box;">
+    <div style="background:#ffffff; padding:30px 24px; border-radius:24px; box-shadow:0 10px 30px rgba(15,23,42,0.08); border:1px solid #E5E9F0; max-width:360px; width:100%; text-align:center;">
+      <div style="width:52px; height:52px; border-radius:50%; background:#111111; border:2px solid #D4AF37; display:flex; flex-direction:column; align-items:center; justify-content:center; margin:0 auto 14px auto;">
+        <span style="font-size:9px; font-weight:800; color:#F5D061; line-height:1;">IELTS</span>
+        <span style="font-size:7px; font-weight:700; color:#ffffff; line-height:1.2;">SAYDALI</span>
+      </div>
+      <h2 style="margin:0 0 6px 0; color:#111827; font-size:19px; font-weight:800;">IELTS & CEFR Vocab</h2>
+      <p style="margin:0 0 4px 0; color:#1D5D8F; font-size:12px; font-weight:700;">Teacher: Norbutayev Saydali</p>
+      <p style="margin:0 0 18px 0; color:#64748b; font-size:13px; line-height:1.4;">Ilovadan foydalanish uchun Ustoz bergan maxsus kirish kodini kiriting:</p>
+      
+      <input type="text" id="oquvchi-kod-input" placeholder="Kirish kodini yozing..." style="width:100%; padding:13px 15px; border:2px solid #E2E8F0; border-radius:14px; font-size:16px; font-weight:700; text-align:center; outline:none; box-sizing:border-box; margin-bottom:12px; color:#111827;" />
+      
+      <button onclick="kodniTasdiqlash()" style="width:100%; padding:13.5px; background:#1D5D8F; color:#ffffff; border:none; border-radius:14px; font-size:15px; font-weight:700; cursor:pointer;">Kirish 🔓</button>
+      
+      <p id="kod-xato-xabar" style="color:#EF4444; font-size:12px; font-weight:600; margin:12px 0 0 0; display:none;">❌ Kod noto'g'ri! Ustozdan to'g'ri kodni oling.</p>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // O'QUVCHILAR UCHUN KIRISH KODI (Istalgan payt shu yerdan o'zgartirishingiz mumkin):
+      const RUXSAT_KODI = "IELTS2026";
+
+      const qulfOynasi = document.getElementById("kirish-qulfi");
+      const saqlanganKod = localStorage.getItem("saydali_vocab_kod");
+
+      if (saqlanganKod !== RUXSAT_KODI) {
+        qulfOynasi.style.display = "flex";
+      }
+
+      window.kodniTasdiqlash = function() {
+        const kiritilgan = document.getElementById("oquvchi-kod-input").value.trim();
+        const xatoXabar = document.getElementById("kod-xato-xabar");
+
+        if (kiritilgan === RUXSAT_KODI) {
+          localStorage.setItem("saydali_vocab_kod", RUXSAT_KODI);
+          qulfOynasi.style.display = "none";
+        } else {
+          xatoXabar.style.display = "block";
+        }
+      };
+
+      document.getElementById("oquvchi-kod-input").addEventListener("keypress", function(e) {
+        if (e.key === "Enter") {
+          window.kodniTasdiqlash();
+        }
+      });
+    })();
+  </script>
+  <!-- QO'SHIMCHA TUGADI -->
+
 </body>
 </html>
